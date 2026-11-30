@@ -249,3 +249,4 @@ html.js .intro-go:not(.on) { opacity: 0; }
 .proj-next b { color: var(--color-ink); font-weight: 600; }
 .nav ul a[aria-current="page"]:not(.btn) { color: var(--color-accent); }
 @media (max-width: 60rem) { .proj-grid { grid-template-columns: minmax(0, 1fr); } }
+.ud-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
