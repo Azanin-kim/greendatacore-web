@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiRo · Avisos ciudadanos captados, geoposicionados y clasificados</title>
+<meta name="description" content="KiRo, de GreenDataCore, captura los avisos ciudadanos de cada contrato de servicios urbanos, los sitúa en el mapa y los clasifica automáticamente, sin trabajo manual.">
+<link rel="canonical" href="https://greendatacore.com/kiro/">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/gdc-simbolo-reducido.svg">
+<meta name="theme-color" content="#1F1F1F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="GreenDataCore">
+<meta property="og:title" content="KiRo · Avisos ciudadanos captados, geoposicionados y clasificados">
+<meta property="og:description" content="Del aviso ciudadano al punto en el mapa, sin trabajo manual. KiRo, una rama de GreenDataCore.">
+<meta property="og:url" content="https://greendatacore.com/kiro/">
+<meta property="og:image" content="https://greendatacore.com/assets/og/greendatacore-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de GreenDataCore sobre fondo grafito con el lema Inteligencia de datos para servicios urbanos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/InstrumentSans-600.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://greendatacore.com/#org",
+   "name": "GreenDataCore",
+   "url": "https://greendatacore.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://greendatacore.com/assets/og/greendatacore-1200x630.png",
+    "width": 1200,
+    "height": 630
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Madrid",
+    "addressCountry": "ES"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://greendatacore.com/#website",
+   "url": "https://greendatacore.com/",
+   "name": "GreenDataCore",
+   "inLanguage": "es-ES",
+   "publisher": {
+    "@id": "https://greendatacore.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://greendatacore.com/kiro/#app",
+   "name": "KiRo",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Gestión de avisos ciudadanos",
+   "operatingSystem": "Web",
+   "url": "https://greendatacore.com/kiro/",
+   "inLanguage": "es-ES",
+   "description": "Captura, geoposiciona y clasifica automáticamente los avisos ciudadanos que corresponden a cada contrato de servicios urbanos. Se conecta, con los accesos de cada cliente, a la plataforma municipal de avisos.",
+   "featureList": [
+    "Conexión a la plataforma municipal de avisos con los accesos del cliente",
+    "Extracción de los avisos que corresponden al contrato",
+    "Geoposicionamiento de cada aviso",
+    "Clasificación automática de los avisos"
+   ],
+   "publisher": {
+    "@id": "https://greendatacore.com/#org"
+   },
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Empresas de servicios urbanos y empresas municipales"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://greendatacore.com/kiro/#page",
+   "url": "https://greendatacore.com/kiro/",
+   "name": "KiRo · Avisos ciudadanos captados, geoposicionados y clasificados",
+   "inLanguage": "es-ES",
+   "isPartOf": {
+    "@id": "https://greendatacore.com/#website"
+   },
+   "about": {
+    "@id": "https://greendatacore.com/kiro/#app"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://greendatacore.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Proyectos",
+      "item": "https://greendatacore.com/proyectos/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KiRo",
+      "item": "https://greendatacore.com/kiro/"
+     }
+    ]
+   }
+  }
+ ]
+}
+</script>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
+<link rel="stylesheet" href="/style.css?v=10">
+</head>
+<body class="sub">
+<header class="nav">
+  <div class="container">
+    <a href="/" aria-label="GreenDataCore, inicio"><img src="/assets/logo/gdc-logo-horizontal-negativo.svg" alt="GreenDataCore" width="188" height="48"></a>
+    <ul>
+      <li><a href="/#metodo">Método</a></li>
+      <li><a href="/proyectos/" aria-current="page">Proyectos</a></li>
+      <li><a class="btn btn-p" href="#contacto">Hablemos</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="udoo udoo-page" id="kiro">
+  <div class="container">
+    <div class="mark"><img src="/assets/logo/kiro-rama-gdc-negativo.svg" alt="KiRo, una rama de GreenDataCore" width="476" height="220"></div>
+    <div>
+      <p class="crumbs"><a href="/">Inicio</a> / <a href="/proyectos/">Proyectos</a> / KiRo</p>
+      <h1>KiRo: del aviso ciudadano al punto en el mapa</h1>
+      <p class="lead">KiRo captura, geoposiciona y clasifica automáticamente los avisos ciudadanos que corresponden a cada contrato de servicios urbanos. Se conecta, con los accesos de cada cliente, a la plataforma municipal de avisos y entrega cada aviso situado en el mapa y listo para atenderse, sin trabajo manual.</p>
+      <p class="acts"><a class="btn btn-p" href="#contacto" data-demo>Solicitar una demo de KiRo</a></p>
+    </div>
+
+    <div class="ud-procs">
+      <h3>El reto</h3>
+      <p class="ud-trust">Cada aviso ciudadano exige trabajo manual antes de poder atenderse: hay que consultarlo en la plataforma municipal, comprobar si corresponde al contrato, situarlo en el mapa para saber a quién asignarlo y clasificarlo para priorizarlo y medirlo.</p>
+    </div>
+
+    <div class="ud-procs">
+      <h3>Cómo funciona</h3>
+      <ol class="ud-proc-grid">
+        <li id="p01"><h4><span>01</span>Conecta</h4><p>Accede a la plataforma municipal de avisos con los accesos del cliente.</p></li>
+        <li id="p02"><h4><span>02</span>Extrae</h4><p>Obtiene los avisos que corresponden al contrato.</p></li>
+        <li id="p03"><h4><span>03</span>Geoposiciona</h4><p>Sitúa cada aviso en su punto del mapa.</p></li>
+        <li id="p04"><h4><span>04</span>Clasifica</h4><p>Asigna a cada aviso su categoría para atenderlo.</p></li>
+      </ol>
+    </div>
+
+    <div class="ud-procs">
+      <h3>Qué aporta</h3>
+      <ul class="ud-roles">
+        <li><b>Menos trabajo administrativo</b><span>Los avisos dejan de consultarse, copiarse y filtrarse a mano.</span></li>
+        <li><b>Cada aviso en su sitio</b><span>Situado en el mapa desde que entra, listo para asignarlo al equipo que corresponde.</span></li>
+        <li><b>Prioridades claras</b><span>Clasificado por categoría para decidir qué se atiende primero.</span></li>
+        <li><b>Datos para medir el servicio</b><span>Un registro ordenado de avisos sobre el que construir indicadores e informes.</span></li>
+      </ul>
+    </div>
+
+    <div class="ud-offer">
+      <h3>KiRo y UDOO</h3>
+      <div class="ud-offer-grid">
+        <article class="ud-card">
+          <h4>Integrado en UDOO</h4>
+          <p class="ud-note">Como fuente de avisos de <a class="ud-link" href="/udoo/">UDOO</a>: alimenta la capa de avisos del mapa y el proceso «Llevar cada aviso hasta su resolución».</p>
+        </article>
+        <article class="ud-card">
+          <h4>Con la herramienta de cada empresa</h4>
+          <p class="ud-note">Entrega los avisos ubicados y clasificados a los sistemas acordados con cada cliente.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="ud-offer">
+      <h3>Qué incluye contratar KiRo</h3>
+      <div class="ud-offer-grid">
+        <article class="ud-card">
+          <h4>Implantación por contrato</h4>
+          <ul>
+            <li>Configuración de la conexión con los accesos del cliente.</li>
+            <li>Definición del ámbito del contrato.</li>
+            <li>Definición de las categorías de clasificación.</li>
+          </ul>
+        </article>
+        <article class="ud-card">
+          <h4>Servicio recurrente</h4>
+          <ul>
+            <li>Extracción continuada de los avisos.</li>
+            <li>Mantenimiento de la conexión.</li>
+            <li>Calidad del dato con la Oficina Técnica de Datos.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="ud-note">Las integraciones, los desarrollos y el alcance se concretan en cada propuesta.</p>
+      <p class="acts"><a class="btn btn-p" href="#contacto" data-demo>Solicitar una demo de KiRo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <div>
+      <h2>Hablemos</h2>
+      <p class="lead">Cuéntenos qué servicio gestiona y le proponemos una reunión.</p>
+    </div>
+    <form class="form" id="cf" novalidate>
+      <label>Nombre y apellidos<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+      <label>Organización<input id="f-org" name="organizacion" autocomplete="organization" required></label>
+      <label>Correo electrónico<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Teléfono (opcional)<input id="f-tel" name="telefono" type="tel" autocomplete="tel"></label>
+      <label class="full">Tipo de entidad<select id="f-tipo" name="tipo" required>
+        <option value="">Seleccione una opción</option>
+        <option>Ayuntamiento o Administración pública</option>
+        <option>Empresa prestataria de servicios urbanos</option>
+        <option>Socio tecnológico</option>
+        <option>Otro</option>
+      </select></label>
+      <label class="full">Mensaje<textarea id="f-msg" name="mensaje" required></textarea></label>
+      <label class="hp" aria-hidden="true">No rellenar<input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></label>
+      <label class="check full"><input id="f-ok" type="checkbox" required>Acepto que GreenDataCore utilice estos datos únicamente para responder a mi consulta.</label>
+      <div class="send full"><button class="btn btn-p" id="f-send" type="submit">Enviar mensaje</button><p class="status" id="f-status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="statement">Que los servicios de la ciudad se gestionen con datos, no solo con intuición.</p>
+    <div class="row">
+      <img src="/assets/logo/gdc-logo-horizontal-negativo.svg" alt="GreenDataCore" width="157" height="40">
+      <ul><li><a href="/#metodo">Método</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+      <p>© <span id="y">2026</span> GreenDataCore, Madrid</p>
+    </div>
+  </div>
+</footer>
+<script>
+{
+  const form = document.getElementById('cf');
+  const status = document.getElementById('f-status');
+  const sendBtn = document.getElementById('f-send');
+  const ENDPOINT = 'https://formsubmit.co/ajax/a.kim@tagasa.com';
+  const say = (t, cls) => { status.textContent = t; status.className = 'status ' + (cls || ''); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { say('Revise los campos obligatorios y acepte el uso de sus datos.', 'err'); form.reportValidity(); return; }
+    if (document.getElementById('f-hp').value) return;
+    const v = id => document.getElementById(id).value.trim();
+    const data = { nombre: v('f-nombre'), organizacion: v('f-org'), email: v('f-email'), telefono: v('f-tel'), tipo: v('f-tipo'), mensaje: v('f-msg'), _subject: 'Contacto web GreenDataCore: ' + v('f-org'), _replyto: v('f-email'), _template: 'table', _captcha: 'false' };
+    sendBtn.disabled = true; say('Enviando…');
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error('envío');
+      form.reset(); say('Mensaje enviado. Le responderemos a la mayor brevedad.', 'ok');
+    } catch (err) {
+      say('No se ha podido enviar el mensaje. Inténtelo de nuevo en unos minutos.', 'err');
+    } finally { sendBtn.disabled = false; }
+  });
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const DEMO = 'Nos gustaría solicitar una demostración de KiRo.';
+  const fill = () => { const m = document.getElementById('f-msg'); if (m && !m.value.trim()) m.value = DEMO; };
+  if (/[?&]demo\b/.test(location.search)) fill();
+  document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', fill));
+}
+</script>
+</body>
+</html>

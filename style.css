@@ -233,3 +233,19 @@ html.js .intro-go:not(.on) { opacity: 0; }
   .btn { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .sway, .breathe { animation: none; } .pulse { display: none; } }
+
+/* proyectos: ramas de GreenDataCore */
+.projects { padding-block: var(--space-xl) var(--section-gap); }
+.projects h1 { font-size: var(--text-3xl); line-height: 1.1; }
+.projects .lead { margin-top: var(--space-md); max-width: 62ch; color: var(--color-ink-2); }
+.proj-grid { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.proj-card { display: grid; gap: var(--space-md); align-content: start; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.proj-card .proj-logo { display: block; width: 100%; height: auto; border-radius: 4px; }
+.proj-card .proj-tag { margin: 0; font: 600 var(--text-xs)/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.proj-card h2 { margin: 0; font-size: var(--text-xl); line-height: 1.2; }
+.proj-card p { margin: 0; color: var(--color-muted); line-height: 1.55; }
+.proj-card .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin: var(--space-xs) 0 0; }
+.proj-next { margin: var(--space-xl) 0 0; max-width: 70ch; font-size: var(--text-sm); color: var(--color-muted); }
+.proj-next b { color: var(--color-ink); font-weight: 600; }
+.nav ul a[aria-current="page"]:not(.btn) { color: var(--color-accent); }
+@media (max-width: 60rem) { .proj-grid { grid-template-columns: minmax(0, 1fr); } }

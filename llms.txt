@@ -35,6 +35,14 @@ GreenDataCore diseña, implanta y acompaña sistemas de control operativo para l
 
 - [UDOO — Urban Data Operations Office](https://greendatacore.com/udoo/): Presentación del producto, destinatarios, implantación y acompañamiento. La demostración pública utiliza datos ficticios sobre la cartografía del parque del Retiro; no representa un cliente ni un contrato real.
 
+## KiRo
+
+- [KiRo](https://greendatacore.com/kiro/): Segunda rama de GreenDataCore. Captura, geoposiciona y clasifica automáticamente los avisos ciudadanos que corresponden a cada contrato de servicios urbanos. Se conecta, con los accesos de cada cliente, a la plataforma municipal de avisos; puede funcionar como fuente de avisos de UDOO o entregar los avisos a los sistemas acordados con cada cliente.
+
+## Proyectos
+
+- [Proyectos de GreenDataCore](https://greendatacore.com/proyectos/): UDOO y KiRo, las ramas actuales de la empresa.
+
 ## Contacto
 
 - [Solicitar una reunión o una demostración](https://greendatacore.com/#contacto): Consultas de empresas prestatarias, ayuntamientos, administraciones públicas y socios tecnológicos.
