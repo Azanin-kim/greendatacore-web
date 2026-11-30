@@ -116,6 +116,7 @@
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
 <link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/assets/kiro/kiro-panel.css?v=1">
 </head>
 <body class="sub">
 <header class="nav">
@@ -140,14 +141,6 @@
       <p class="acts"><a class="btn btn-p" href="#contacto" data-demo>Solicitar una demo de KiRo</a></p>
     </div>
 
-    <figure class="ud-fig ud-shot">
-      <picture>
-        <source srcset="/assets/kiro/kiro-panel-control.webp" type="image/webp">
-        <img src="/assets/kiro/kiro-panel-control.png" alt="Panel de control de KiRo: flujo diario en cinco fases (descarga, clasificación, publicación, reparto y capataces), indicadores de la última ejecución, registro de actividad y duración por ejecución" width="1600" height="1025" loading="lazy" decoding="async">
-      </picture>
-      <figcaption><b>Panel de control de KiRo</b> · Datos de demostración. Flujo diario en cinco fases, con el estado y la duración de cada una, el registro de actividad y los indicadores de ejecución.</figcaption>
-    </figure>
-
     <div class="ud-procs">
       <h3>El reto</h3>
       <p class="ud-trust">Cada aviso ciudadano exige trabajo manual antes de poder atenderse: hay que consultarlo en la plataforma municipal, comprobar si corresponde al contrato, situarlo en el mapa para saber a quién asignarlo y clasificarlo para priorizarlo y medirlo.</p>
@@ -161,6 +154,48 @@
         <li id="p03"><h4><span>03</span>Geoposiciona</h4><p>Sitúa cada aviso en su punto del mapa.</p></li>
         <li id="p04"><h4><span>04</span>Clasifica</h4><p>Asigna a cada aviso su categoría para atenderlo.</p></li>
       </ol>
+      <div class="kp-wrap" id="ejemplo">
+        <p class="kp-intro"><b>Ejemplo práctico.</b> Pulse «Ejecutar flujo completo» o ejecute una fase suelta para ver cómo trabaja KiRo en una jornada. Panel de demostración con datos simulados: no se conecta a ningún sistema.</p>
+        <div class="kp" id="kp" role="region" aria-label="Panel de control de KiRo, demostración interactiva con datos simulados">
+          <aside class="kp-side">
+            <div class="kp-brand"><img src="/assets/logo/kiro-rama-gdc-negativo.svg" alt="KiRo, una rama de GreenDataCore" width="476" height="220" loading="lazy"><p>Avisos ciudadanos</p></div>
+            <ul class="kp-nav" aria-label="Secciones del programa (demostración)"><li aria-current="page">Panel</li><li>Automatización</li><li>Registro</li><li>Historial</li><li>Configuración</li></ul>
+            <p class="kp-ver">Versión 2.0.0</p>
+          </aside>
+          <div class="kp-main">
+            <div class="kp-head"><div><h4>Panel de control</h4><p>Flujo diario: descarga de avisos, clasificación, publicación y reparto</p></div><span class="kp-badge">Datos de demostración</span></div>
+            <div class="kp-ctrl">
+              <button type="button" class="kp-run">Ejecutar flujo completo</button>
+              <label>Empezar en <select id="kp-start"><option value="0">Fase 1 · Descarga</option><option value="1">Fase 2 · Clasificación</option><option value="2">Fase 3 · Publicación</option><option value="3">Fase 4 · Reparto</option><option value="4">Fase 5 · Capataces</option></select></label>
+              <label><input type="checkbox" id="kp-sim"> Simulación</label>
+              <button type="button" class="kp-stop" disabled>Detener</button>
+            </div>
+            <ol class="kp-phases">
+            <li class="kp-ph" data-state="ok"><h5><span>1</span>Descarga</h5><p>Avisos municipales a Google Sheets</p><div class="kp-st"><b>Correcto</b><time>00:25</time></div><button type="button">Ejecutar fase</button></li>
+            <li class="kp-ph" data-state="ok"><h5><span>2</span>Clasificación</h5><p>Palabras clave y cruce geográfico</p><div class="kp-st"><b>Correcto</b><time>01:01</time></div><button type="button">Ejecutar fase</button></li>
+            <li class="kp-ph" data-state="ok"><h5><span>3</span>Publicación</h5><p>Subida al visor de mapas</p><div class="kp-st"><b>Correcto</b><time>00:28</time></div><button type="button">Ejecutar fase</button></li>
+            <li class="kp-ph" data-state="ok"><h5><span>4</span>Reparto</h5><p>Reparto por zona en Sheets</p><div class="kp-st"><b>Correcto</b><time>00:52</time></div><button type="button">Ejecutar fase</button></li>
+            <li class="kp-ph" data-state="ok"><h5><span>5</span>Capataces</h5><p>Copia de la hoja de capataces</p><div class="kp-st"><b>Correcto</b><time>00:18</time></div><button type="button">Ejecutar fase</button></li>
+            </ol>
+            <div class="kp-kpis">
+              <div class="kp-kpi"><small>Última ejecución</small><strong class="ok" data-k="last">Correcto</strong><span data-k="last-sub">Flujo completo KiRo · hoy 09:00</span></div>
+              <div class="kp-kpi"><small>Ejecuciones hoy</small><strong data-k="runs">1</strong><span data-k="runs-sub">Sin incidencias</span></div>
+              <div class="kp-kpi"><small>Tasa de éxito</small><strong class="g" data-k="rate">90 %</strong><span>Últimas 10 ejecuciones</span></div>
+              <div class="kp-kpi"><small>Avisos descargados</small><strong data-k="n">48</strong><span>En la última descarga</span></div>
+              <div class="kp-kpi"><small>Duración media</small><strong data-k="avg">03:02</strong><span data-k="avg-sub">Flujo completo correcto</span></div>
+            </div>
+            <div class="kp-low">
+              <div class="kp-box"><h5>Actividad</h5><ol class="kp-log" aria-live="polite"><li>[09:00:00] Inicio del flujo completo.</li><li>[09:00:25] Descarga de avisos completada. 48 avisos recibidos.</li><li>[09:01:26] Clasificación completada. 48 avisos situados en el mapa y clasificados.</li><li>[09:01:54] Publicación en el visor de mapas completada.</li><li>[09:02:46] Reparto por zonas completado. 48 avisos asignados.</li><li>[09:03:04] Hoja de capataces actualizada.</li><li>[09:03:04] Flujo completo finalizado en 03:04.</li></ol></div>
+              <div class="kp-right">
+                <div class="kp-box kp-chart"><h5>Duración por ejecución</h5><svg role="img" aria-label="Duración de las últimas 10 ejecuciones"></svg><div class="ax"><span>Hace 9</span><span>Última</span></div></div>
+                <div class="kp-box"><h5>Accesos directos</h5><div class="kp-acc"><button type="button">Hoja de avisos</button><button type="button">Hoja de gestión</button><button type="button">Visor de mapas</button><button type="button">Plataforma de avisos</button></div><p class="kp-toast" aria-live="polite"></p></div>
+              </div>
+            </div>
+          </div>
+          <div class="kp-bar"><span>Fuente accesible</span><span data-bar="flow">Último flujo completado</span><span class="off end">Programador detenido</span></div>
+        </div>
+        <noscript><img src="/assets/kiro/kiro-panel-control.png" alt="Panel de control de KiRo con datos de demostración" width="1600" height="1025" style="width:100%;height:auto"></noscript>
+      </div>
     </div>
 
     <div class="mm" id="mm">
@@ -370,5 +405,6 @@
   }
 }
 </script>
+<script src="/assets/kiro/kiro-panel.js?v=1" defer></script>
 </body>
 </html>
