@@ -113,7 +113,7 @@
 }
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/udoo/udoo-mapa.css?v=7">
 </head>
@@ -174,17 +174,18 @@
       <h2>Del campo a la decisión, en cinco capas</h2>
       <p class="lead">Como en el árbol de GreenDataCore, el dato entra por la raíz, se ordena en el núcleo y sube por las ramas hasta la decisión.</p>
       <p class="m-key" aria-hidden="true"><span><i></i>Capa</span><span><i class="k-core"></i>Núcleo</span></p>
+      <p class="m-hint">Pulse cada capa para destacarla.</p>
     </div>
     <div class="trunk" id="trunk">
       <p class="t-end t-top"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path class="t-leaf" d="M4 24 C4 12 12 4 24 4 C24 16 16 24 4 24 Z"/></svg>Decisión</p>
       <div class="t-body">
         <div class="t-dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <ol class="t-list" aria-label="Método en cinco capas, de la decisión a la raíz">
-        <li><span class="t-tag">05 · Copa</span><div><h3>Oficina Técnica</h3><p>Seguimiento, mejoras y formación.</p></div></li>
-        <li><span class="t-tag">04 · Ramas</span><div><h3>GIS y cuadros de mando</h3><p>Mapas, KPIs por distrito y alertas.</p></div></li>
-        <li class="core"><div class="t-card"><span class="t-tag">03 · Núcleo</span><div><h3>Plataforma de datos</h3><p>Un modelo único, integrado con los sistemas de cada cliente.</p></div></div></li>
-        <li><span class="t-tag">02 · Tronco</span><div><h3>Captura en campo</h3><p>Formularios georreferenciados, con o sin conexión.</p></div></li>
-        <li><span class="t-tag">01 · Raíz</span><div><h3>Procesos y calidad</h3><p>Inspecciones, frecuencias e indicadores.</p></div></li>
+          <li><div class="t-card"><span class="t-tag">05 · Copa</span><div><h3><button type="button" class="t-btn" aria-pressed="false">Oficina Técnica</button></h3><p>Seguimiento, mejoras y formación.</p></div></div></li>
+          <li><div class="t-card"><span class="t-tag">04 · Ramas</span><div><h3><button type="button" class="t-btn" aria-pressed="false">GIS y cuadros de mando</button></h3><p>Mapas, KPIs por distrito y alertas.</p></div></div></li>
+          <li class="core on"><div class="t-card"><span class="t-tag">03 · Núcleo</span><div><h3><button type="button" class="t-btn" aria-pressed="true">Plataforma de datos</button></h3><p>Un modelo único, integrado con los sistemas de cada cliente.</p></div></div></li>
+          <li><div class="t-card"><span class="t-tag">02 · Tronco</span><div><h3><button type="button" class="t-btn" aria-pressed="false">Captura en campo</button></h3><p>Formularios georreferenciados, con o sin conexión.</p></div></div></li>
+          <li><div class="t-card"><span class="t-tag">01 · Raíz</span><div><h3><button type="button" class="t-btn" aria-pressed="false">Procesos y calidad</button></h3><p>Inspecciones, frecuencias e indicadores.</p></div></div></li>
         </ol>
       </div>
       <p class="t-end t-foot">Campo</p>
@@ -314,10 +315,18 @@
   const trunk = document.getElementById('trunk');
   const tBody = trunk.querySelector('.t-body');
   const tLast = trunk.querySelector('.t-list li:last-child');
-  const fitDots = () => tBody.style.setProperty('--t-last', (tLast.offsetHeight - 18) + 'px');
+  const fitDots = () => tBody.style.setProperty('--t-last', (tLast.offsetHeight - 34) + 'px');
   new ResizeObserver(fitDots).observe(tLast);
+  const tItems = [...trunk.querySelectorAll('.t-list li')];
+  let tOn = tItems.findIndex(li => li.classList.contains('on')), tAuto = null, tSeen = false;
+  const tSet = i => { tOn = i; tItems.forEach((li, k) => { li.classList.toggle('on', k === i); li.querySelector('.t-btn').setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); };
+  const tStop = () => { clearInterval(tAuto); tAuto = null; };
+  tItems.forEach((li, i) => li.querySelector('.t-btn').addEventListener('click', () => { tStop(); tSet(i); }));
+  trunk.addEventListener('focusin', tStop);
+  const tReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tStart = () => { if (!tReduce && !tAuto && !tSeen) { tSeen = true; tAuto = setInterval(() => tSet((tOn - 1 + tItems.length) % tItems.length), 3200); } };
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { trunk.classList.add('in'); o.disconnect(); } }, { threshold: 0.25 }).observe(trunk);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { trunk.classList.add('in'); setTimeout(tStart, 1600); o.disconnect(); } }, { threshold: 0.25 }).observe(trunk);
   } else trunk.classList.add('in');
   for (const t of document.querySelectorAll('table.stack')) {
     const heads = [...t.tHead.rows[0].cells].map(c => c.textContent);
