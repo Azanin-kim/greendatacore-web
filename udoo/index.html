@@ -135,7 +135,7 @@
 }
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=14">
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="/assets/udoo/udoo-mapa.css?v=7">
 </head>
@@ -208,6 +208,21 @@
         <li id="p08"><h4><span>08</span>Incorporar datos de otros sistemas</h4><p>Posiciones de medios y avisos recibidos mediante API, con conexiones y credenciales administradas por contrato. Cada fuente se configura según su formato y alcance, y sus datos alimentan el mapa y el circuito de atención de avisos.</p></li>
       </ol>
       <p class="ud-trust"><b>Confianza y trazabilidad.</b> Separación de datos entre organizaciones, permisos según funciones y asignaciones, auditoría de actuaciones y protección de las evidencias. Cada usuario ve la información que corresponde a su responsabilidad, desde la dirección de la empresa hasta el equipo de campo y la supervisión municipal.</p>
+    </div>
+
+    <div class="ud-procs ud-caps" id="capturas">
+      <h3>UDOO en funcionamiento</h3>
+      <div class="cap-tabs" role="tablist" aria-label="Capturas de UDOO"><button type="button" role="tab" id="cap-t-resumen" aria-controls="cap-resumen" aria-selected="true">Resumen operativo</button><button type="button" role="tab" id="cap-t-presencia" aria-controls="cap-presencia" aria-selected="false">Presencia en sector</button><button type="button" role="tab" id="cap-t-geocerca" aria-controls="cap-geocerca" aria-selected="false">Análisis de geocerca</button></div>
+        <div class="cap-panel" role="tabpanel" id="cap-resumen" aria-labelledby="cap-t-resumen">
+          <picture><source srcset="/assets/udoo/capturas/udoo-resumen-operativo.webp" type="image/webp"><img src="/assets/udoo/capturas/udoo-resumen-operativo.png" alt="Panel de operaciones de UDOO: vehículos monitorizados, cumplimiento GPS, personal con indicio GPS, cobertura de barrido, avisos incorporados, gráficos por turno y por zona e indicadores de jornada" width="1835" height="875" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="cap-panel" role="tabpanel" id="cap-presencia" aria-labelledby="cap-t-presencia">
+          <picture><source srcset="/assets/udoo/capturas/udoo-presencia-sector.webp" type="image/webp"><img src="/assets/udoo/capturas/udoo-presencia-sector.png" alt="Presencia en sector de UDOO: porcentaje de puntos GPS de cada vehículo dentro de su sector, clasificación por niveles alto, medio y bajo, ranking de vehículos y distribución" width="1792" height="901" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="cap-panel" role="tabpanel" id="cap-geocerca" aria-labelledby="cap-t-geocerca">
+          <picture><source srcset="/assets/udoo/capturas/udoo-analisis-geocerca.webp" type="image/webp"><img src="/assets/udoo/capturas/udoo-analisis-geocerca.png" alt="Análisis detallado de UDOO: distancias de los vehículos fuera de sector, distribución dentro y fuera del sector y vehículos más alejados" width="1787" height="914" loading="lazy" decoding="async"></picture>
+        </div>
+      <p class="ud-note">Capturas del programa UDOO. Las denominaciones del contrato, de los vehículos y de los sectores son ficticias. La posición GPS indica presencia y recorrido; por sí sola no acredita trabajo realizado.</p>
     </div>
 
     <div class="mm" id="mm">
@@ -428,6 +443,20 @@
     new ResizeObserver(draw).observe(mm);
     wide.addEventListener('change', draw);
     if (document.fonts) document.fonts.ready.then(draw);
+  }
+}
+</script>
+<script>
+{
+  const box = document.getElementById('capturas');
+  if (box) {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const show = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); } });
+    });
+    show(tabs[0]);
   }
 }
 </script>

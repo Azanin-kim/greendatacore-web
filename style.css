@@ -260,3 +260,11 @@ html.js .intro-go:not(.on) { opacity: 0; }
 .ph-kiro .mark img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 4px; }
 .projects-home .ud-next .ud-link { margin-left: var(--space-2xs); }
 @media (max-width: 60rem) { .ph-kiro { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); } }
+
+/* UDOO: capturas del programa en pestañas */
+.cap-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.cap-tabs button { font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-muted); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); padding: 9px 16px; cursor: pointer; }
+.cap-tabs button[aria-selected="true"] { color: var(--color-accent-ink); background: var(--color-accent); border-color: var(--color-accent); }
+.cap-tabs button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cap-panel img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.ud-caps .ud-note { margin: 0; }
