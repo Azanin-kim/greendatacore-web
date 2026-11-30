@@ -250,3 +250,13 @@ html.js .intro-go:not(.on) { opacity: 0; }
 .nav ul a[aria-current="page"]:not(.btn) { color: var(--color-accent); }
 @media (max-width: 60rem) { .proj-grid { grid-template-columns: minmax(0, 1fr); } }
 .ud-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+
+/* portada: sección Proyectos (UDOO destacado, KiRo en ficha) */
+.projects-home .ph-head { grid-column: 1 / -1; }
+.projects-home .ph-head .lead { max-width: 62ch; }
+.projects-home .proj-tag { margin: 0; font: 600 var(--text-xs)/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.projects-home .ph-title { margin: var(--space-xs) 0 0; font-size: var(--text-2xl); line-height: 1.15; }
+.ph-kiro { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.ph-kiro .mark img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 4px; }
+.projects-home .ud-next .ud-link { margin-left: var(--space-2xs); }
+@media (max-width: 60rem) { .ph-kiro { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); } }
