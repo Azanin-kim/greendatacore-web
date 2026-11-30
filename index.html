@@ -113,7 +113,7 @@
 }
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/udoo/udoo-mapa.css?v=7">
 </head>
@@ -153,17 +153,30 @@
 
 <section class="story" id="nosotros">
   <div class="container">
-    <article class="prose">
-      <p class="lede">GreenDataCore diseña y opera los sistemas que permiten controlar, medir y mejorar cómo se presta cada servicio en la ciudad.</p>
-      <div class="para"><h2 class="inline">El núcleo.</h2> <p>Nace de unir dos experiencias: la consultoría tecnológica, con ciberseguridad, cloud e inteligencia artificial, y la dirección diaria de contratos de servicios urbanos.</p></div>
-      <div class="para"><h2 class="inline">Las ramas.</h2> <p>La empresa crece como un árbol. El núcleo concentra los datos, el conocimiento y el método; cada servicio es una rama. La primera es <a class="link" href="#udoo">UDOO</a>; la segunda, <a class="link" href="/kiro/">KiRo</a>. Y vendrán más: <a class="link" href="/proyectos/">ver los proyectos</a>.</p></div>
-      <div class="para"><h2 class="inline">La diferencia.</h2> <p>Conocemos el terreno, el contrato y el sistema municipal, y traducimos la operación del servicio a tecnología.</p></div>
-    </article>
-    <ul class="gains" aria-label="Qué gana el servicio">
-      <li><h3>Ahorro de costes</h3><p>El dato se captura una vez y sirve para todo.</p></li>
-      <li><h3>Gestión eficiente de recursos</h3><p>Personal, vehículos y frecuencias según indicadores por zona.</p></li>
-      <li><h3>Automatización de procesos</h3><p>Informes y alertas sin hojas de cálculo manuales.</p></li>
-    </ul>
+    <div class="s-main">
+      <p class="m-eyebrow">Quiénes somos</p>
+      <p class="s-lede">GreenDataCore diseña y opera los sistemas que permiten controlar, medir y mejorar cómo se presta cada servicio en la ciudad.</p>
+      <dl class="s-pillars">
+        <dt class="core">El núcleo</dt>
+        <dd>Nace de unir dos experiencias: la consultoría tecnológica, con ciberseguridad, cloud e inteligencia artificial, y la dirección diaria de contratos de servicios urbanos.</dd>
+        <dt>La diferencia</dt>
+        <dd>Conocemos el terreno, el contrato y el sistema municipal, y traducimos la operación del servicio a tecnología.</dd>
+      </dl>
+      <ul class="gains s-gains" aria-label="Qué gana el servicio">
+        <li><h3>Ahorro de costes</h3><p>El dato se captura una vez y sirve para todo.</p></li>
+        <li><h3>Gestión eficiente de recursos</h3><p>Personal, vehículos y frecuencias según indicadores por zona.</p></li>
+        <li><h3>Automatización de procesos</h3><p>Informes y alertas sin hojas de cálculo manuales.</p></li>
+      </ul>
+    </div>
+    <aside class="s-branches" aria-labelledby="s-ramas">
+      <h2 class="m-eyebrow" id="s-ramas">Las ramas</h2>
+      <p>La empresa crece como un árbol. El núcleo concentra los datos, el conocimiento y el método; cada servicio es una rama.</p>
+      <div class="s-cards">
+        <a class="s-card" href="/udoo/"><img src="assets/logo/udoo-rama-gdc-negativo.svg" alt="UDOO, rama 1 de GreenDataCore" width="476" height="220" loading="lazy"><span>La primera · control operativo<b aria-hidden="true">→</b></span></a>
+        <a class="s-card" href="/kiro/"><img src="assets/logo/kiro-rama-gdc-negativo.svg" alt="KiRo, rama 2 de GreenDataCore" width="476" height="220" loading="lazy"><span>La segunda · avisos ciudadanos<b aria-hidden="true">→</b></span></a>
+      </div>
+      <a class="s-more" href="/proyectos/">Y vendrán más<span>Ver los proyectos →</span></a>
+    </aside>
   </div>
 </section>
 
