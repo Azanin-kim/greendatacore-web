@@ -113,7 +113,7 @@
 }
 </script>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje (llms.txt)">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/udoo/udoo-mapa.css?v=7">
 </head>
@@ -208,19 +208,29 @@
 
 <section class="services" id="servicios">
   <div class="container">
-    <div>
-      <h2>Qué hacemos</h2>
-      <p class="lead">No ejecutamos el servicio: diseñamos y operamos el sistema que controla cómo se ejecuta.</p>
+    <div class="sv-head">
+      <div>
+        <p class="m-eyebrow">Qué hacemos</p>
+        <h2 class="sv-claim">No ejecutamos el servicio: diseñamos y operamos <span>el sistema que controla cómo se ejecuta.</span></h2>
+      </div>
+      <ol class="sv-lines" aria-label="Líneas de servicio">
+        <li><span class="sv-n">01</span>Modelo de control de calidad</li>
+        <li><span class="sv-n">02</span>Captura de datos en campo</li>
+        <li><span class="sv-n">03</span>Plataforma de datos e integración</li>
+        <li><span class="sv-n">04</span>GIS y cuadros de mando</li>
+        <li><span class="sv-n">05</span>Automatización e inteligencia artificial</li>
+        <li><span class="sv-n">06</span>Oficina Técnica y gobernanza</li>
+      </ol>
     </div>
-    <ul class="lines">
-      <li>Modelo de control de calidad</li>
-      <li>Captura de datos en campo</li>
-      <li>Plataforma de datos e integración</li>
-      <li>GIS y cuadros de mando</li>
-      <li>Automatización e inteligencia artificial</li>
-      <li>Oficina Técnica y gobernanza</li>
-    </ul>
-    <p class="scope"><b>Ámbitos:</b> limpieza viaria, zonas verdes y parques, residuos y equipamientos municipales.</p>
+    <div class="sv-scope">
+      <h3 class="sv-label" id="sv-amb">Ámbitos</h3>
+      <ul class="sv-amb" aria-labelledby="sv-amb">
+        <li><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21L10 3M17 21L14 3M12 7v2M12 13v2M12 19v1"/></svg><span>Limpieza viaria</span></li>
+        <li><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.5-6-6a6 6 0 0 1 12 0c0 3.5-2 6-6 6z"/></svg><span>Zonas verdes y parques</span></li>
+        <li><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg><span>Residuos</span></li>
+        <li><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Equipamientos municipales</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
