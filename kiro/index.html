@@ -155,6 +155,47 @@
       </ol>
     </div>
 
+    <div class="mm" id="mm">
+      <svg class="mm-lines" aria-hidden="true"></svg>
+      <div class="mm-q mm-a" data-side="l">
+        <h3 class="mm-hub">Qué hace</h3>
+        <ul>
+          <li><button type="button" aria-pressed="false">Conexión</button><p class="mm-txt">Accede a la plataforma municipal de avisos ciudadanos con los accesos de cada cliente.</p></li>
+          <li><button type="button" aria-pressed="false">Extracción</button><p class="mm-txt">Obtiene los avisos que corresponden al contrato, sin consultarlos uno a uno.</p></li>
+          <li><button type="button" aria-pressed="false">Geoposicionamiento</button><p class="mm-txt">Sitúa cada aviso en su punto del mapa.</p></li>
+          <li><button type="button" aria-pressed="false">Clasificación</button><p class="mm-txt">Asigna a cada aviso su categoría para atenderlo.</p></li>
+        </ul>
+      </div>
+      <div class="mm-q mm-b" data-side="r">
+        <h3 class="mm-hub">Qué procesos mejora</h3>
+        <ul>
+          <li><button type="button" aria-pressed="false">Recepción de avisos</button><p class="mm-txt">Los avisos dejan de consultarse, copiarse y filtrarse a mano.</p></li>
+          <li><button type="button" aria-pressed="false">Asignación</button><p class="mm-txt">Cada aviso llega situado en el mapa, listo para asignarlo al equipo que corresponde.</p></li>
+          <li><button type="button" aria-pressed="false">Priorización</button><p class="mm-txt">La clasificación por categoría permite decidir qué se atiende primero.</p></li>
+          <li><button type="button" aria-pressed="false">Medición del servicio</button><p class="mm-txt">Un registro ordenado de avisos sobre el que construir indicadores e informes.</p></li>
+        </ul>
+      </div>
+      <div class="mm-core">
+        <div class="mm-node"><span class="mm-name">KiRo</span><span class="mm-sub">Del aviso ciudadano al mapa</span></div>
+        <div class="mm-card" aria-live="polite"><p class="mm-ct"></p><p class="mm-cd"></p></div>
+      </div>
+      <div class="mm-q mm-c" data-side="l">
+        <h3 class="mm-hub">Cómo se implanta</h3>
+        <ul>
+          <li><button type="button" aria-pressed="false">1 · Conexión</button><p class="mm-txt">Configuración de la conexión con los accesos del cliente.</p></li>
+          <li><button type="button" aria-pressed="false">2 · Ámbito y categorías</button><p class="mm-txt">Definición del ámbito del contrato y de las categorías de clasificación.</p></li>
+          <li><button type="button" aria-pressed="false">3 · Servicio recurrente</button><p class="mm-txt">Extracción continuada, mantenimiento de la conexión y calidad del dato con la Oficina Técnica de Datos.</p></li>
+        </ul>
+      </div>
+      <div class="mm-q mm-d" data-side="r">
+        <h3 class="mm-hub">Cómo se integra</h3>
+        <ul>
+          <li><button type="button" aria-pressed="false">En UDOO</button><p class="mm-txt">Como fuente de avisos de UDOO: alimenta la capa de avisos del mapa y el proceso «Llevar cada aviso hasta su resolución».</p></li>
+          <li><button type="button" aria-pressed="false">Con la herramienta de cada empresa</button><p class="mm-txt">Entrega los avisos ubicados y clasificados a los sistemas acordados con cada cliente.</p></li>
+        </ul>
+      </div>
+    </div>
+
     <div class="ud-procs">
       <h3>Qué aporta</h3>
       <ul class="ud-roles">
@@ -270,6 +311,55 @@
   const fill = () => { const m = document.getElementById('f-msg'); if (m && !m.value.trim()) m.value = DEMO; };
   if (/[?&]demo\b/.test(location.search)) fill();
   document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', fill));
+}
+</script>
+<script>
+{
+  const mm = document.getElementById('mm');
+  if (mm) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = mm.querySelector('.mm-lines'), node = mm.querySelector('.mm-node');
+    const ct = mm.querySelector('.mm-ct'), cd = mm.querySelector('.mm-cd');
+    const wide = matchMedia('(min-width: 60.01rem)');
+    const btns = [...mm.querySelectorAll('.mm-q button')];
+    let ticks = new Map();
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
+    const draw = () => {
+      svg.replaceChildren(); ticks = new Map();
+      if (!wide.matches) return;
+      const R = mm.getBoundingClientRect(), r = e => { const b = e.getBoundingClientRect(); return { l: b.left - R.left, r: b.right - R.left, t: b.top - R.top, b: b.bottom - R.top, y: (b.top + b.bottom) / 2 - R.top }; };
+      svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+      const n = r(node);
+      mm.querySelectorAll('.mm-q').forEach(qd => {
+        const left = qd.dataset.side === 'l', Q = r(qd), hub = r(qd.querySelector('.mm-hub'));
+        const tx = left ? Q.r + 24 : Q.l - 24;
+        const items = [...qd.querySelectorAll('button')].map(b => [b, r(b)]);
+        const last = items[items.length - 1][1].y;
+        const nx = left ? n.l : n.r, mx = (tx + nx) / 2;
+        const trunk = `M${tx} ${hub.y} H${mx} V${n.y} H${nx}`;
+        el('path', { d: trunk, class: 'mm-t' });
+        el('path', { d: trunk, class: 'mm-p' });
+        el('path', { d: `M${left ? hub.r + 12 : hub.l - 12} ${hub.y} H${tx} V${last}`, class: 'mm-t' });
+        el('circle', { cx: tx, cy: hub.y, r: 4, class: 'mm-j' });
+        items.forEach(([b, bb]) => { ticks.set(b, el('path', { d: `M${tx} ${bb.y} H${left ? bb.r + 6 : bb.l - 6}`, class: 'mm-t' })); el('circle', { cx: tx, cy: bb.y, r: 3, class: 'mm-j' }); });
+      });
+      el('circle', { cx: n.l, cy: n.y, r: 5, class: 'mm-j on' }); el('circle', { cx: n.r, cy: n.y, r: 5, class: 'mm-j on' });
+      const cur = btns.find(b => b.getAttribute('aria-pressed') === 'true'); if (cur && ticks.get(cur)) ticks.get(cur).classList.add('on');
+    };
+    const select = b => {
+      btns.forEach(x => { x.setAttribute('aria-pressed', String(x === b)); ticks.get(x)?.classList.toggle('on', x === b); });
+      ct.textContent = b.textContent; cd.textContent = b.nextElementSibling.textContent;
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      if (!wide.matches) { const li = b.parentElement, open = !li.classList.contains('open'); li.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); return; }
+      select(b);
+    }));
+    btns.forEach(b => b.addEventListener('mouseenter', () => { if (wide.matches) select(b); }));
+    select(btns[0]);
+    new ResizeObserver(draw).observe(mm);
+    wide.addEventListener('change', draw);
+    if (document.fonts) document.fonts.ready.then(draw);
+  }
 }
 </script>
 </body>
